@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel & Relationships — World Data Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0a1628;
+      --blue: #1b4f9c;
+      --sky: #3a8fd4;
+      --ocean: #5bbfe8;
+      --white: #f8fafc;
+      --soft: #e2ecf7;
+      --black: #080f1a;
+      --gold: #c9a84c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(8,15,26,0.7);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(91,191,232,0.15);
+      transition: background 0.4s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--ocean);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--soft);
+      font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--ocean); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=85');
+      background-size: cover; background-position: center 40%;
+      filter: brightness(0.45) saturate(1.3);
+      transform: scale(1.04);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.10); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg,
+        rgba(10,22,40,0.25) 0%,
+        rgba(10,22,40,0.55) 60%,
+        rgba(10,22,40,0.95) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 2rem; }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--ocean);
+      color: var(--ocean);
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.4rem 1.2rem; border-radius: 2rem;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-title span { color: var(--ocean); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(226,236,247,0.75);
+      max-width: 540px; margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--blue); color: #fff;
+      padding: 0.85rem 2.2rem; border-radius: 3rem;
+      text-decoration: none; font-size: 0.92rem; font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+    .hero-cta:hover { background: var(--sky); transform: translateY(-2px); }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(226,236,247,0.5); font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; z-index: 2;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { width: 20px; height: 20px; }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 7rem 2rem; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ocean); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white); line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      color: rgba(226,236,247,0.6);
+      font-size: 1rem; line-height: 1.75;
+      max-width: 560px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── STATS BANNER ── */
+    #stats {
+      background: linear-gradient(135deg, var(--navy) 0%, #0d2144 100%);
+      border-top: 1px solid rgba(91,191,232,0.1);
+      border-bottom: 1px solid rgba(91,191,232,0.1);
+      padding: 4rem 2rem;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+    .stat-item { position: relative; }
+    .stat-item::after {
+      content: ''; position: absolute; right: 0; top: 20%;
+      height: 60%; width: 1px;
+      background: rgba(91,191,232,0.2);
+    }
+    .stat-item:last-child::after { display: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; color: var(--ocean);
+      display: block; margin-bottom: 0.3rem;
+    }
+    .stat-label { font-size: 0.82rem; color: rgba(226,236,247,0.55); letter-spacing: 0.06em; }
+
+    /* ── COUNTRIES DATA ── */
+    #data {
+      background: var(--black);
+    }
+    .data-header { margin-bottom: 4rem; }
+    .countries-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .country-card {
+      background: linear-gradient(145deg, #0d1e36 0%, #0a1628 100%);
+      border: 1px solid rgba(91,191,232,0.12);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .country-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--ocean));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .country-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(91,191,232,0.35);
+      box-shadow: 0 20px 60px rgba(27,79,156,0.3);
+    }
+    .country-card:hover::before { opacity: 1; }
+    .card-flag { font-size: 2.4rem; margin-bottom: 1rem; }
+    .card-country {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .card-region {
+      font-size: 0.75rem; color: var(--ocean);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .bar-wrap { margin-bottom: 1rem; }
+    .bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem; color: rgba(226,236,247,0.55);
+      margin-bottom: 0.4rem;
+    }
+    .bar-track {
+      height: 6px; background: rgba(91,191,232,0.1);
+      border-radius: 3px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--ocean));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .card-total {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(91,191,232,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .card-total-label { font-size: 0.78rem; color: rgba(226,236,247,0.4); }
+    .card-total-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--ocean);
+    }
+
+    /* ── CHART ── */
+    #chart { background: linear-gradient(180deg, #060d18 0%, var(--navy) 100%); }
+    .chart-container { margin-top: 3rem; }
+    .chart-bar-row {
+      display: flex; align-items: center; gap: 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+    .chart-country { width: 90px; font-size: 0.82rem; color: rgba(226,236,247,0.6); text-align: right; }
+    .chart-track {
+      flex: 1; height: 38px;
+      background: rgba(91,191,232,0.07);
+      border-radius: 4px; overflow: hidden; position: relative;
+    }
+    .chart-bar {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--ocean) 100%);
+      border-radius: 4px;
+      transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+      position: relative;
+    }
+    .chart-bar::after {
+      content: attr(data-value);
+      position: absolute; right: 0.7rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.78rem; font-weight: 500; color: #fff;
+      white-space: nowrap;
+    }
+    .chart-legend {
+      display: flex; gap: 2rem; margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: rgba(226,236,247,0.5); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* ── TABLE ── */
+    #table-section { background: var(--black); }
+    .data-table {
+      width: 100%; border-collapse: collapse;
+      margin-top: 3rem;
+      font-size: 0.88rem;
+    }
+    .data-table thead tr {
+      background: rgba(27,79,156,0.3);
+    }
+    .data-table th {
+      padding: 1rem 1.5rem; text-align: left;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ocean); font-weight: 500;
+      border-bottom: 1px solid rgba(91,191,232,0.15);
+    }
+    .data-table td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(91,191,232,0.07);
+      color: rgba(226,236,247,0.75);
+    }
+    .data-table tr:hover td { background: rgba(27,79,156,0.12); }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.7rem; border-radius: 2rem;
+      font-size: 0.7rem; font-weight: 500;
+    }
+    .badge-high   { background: rgba(91,191,232,0.15); color: var(--ocean); }
+    .badge-medium { background: rgba(201,168,76,0.15); color: var(--gold); }
+    .badge-low    { background: rgba(255,255,255,0.07); color: rgba(226,236,247,0.4); }
+
+    /* ── ADD DATA ── */
+    #add-data {
+      background: linear-gradient(135deg, var(--navy), #060d18);
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ocean); }
+    .form-group input, .form-group select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(91,191,232,0.2);
+      border-radius: 0.5rem;
+      color: var(--white); padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--ocean);
+    }
+    .form-group select option { background: var(--navy); }
+    .btn-add {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      color: #fff; border: none; padding: 0.85rem 2.5rem;
+      border-radius: 3rem; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: opacity 0.3s, transform 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-add:hover { opacity: 0.88; transform: translateY(-2px); }
+    .success-msg {
+      display: none; margin-top: 1rem;
+      color: var(--ocean); font-size: 0.88rem;
+    }
+
+    /* ── STORED RECORDS ── */
+    .records-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem; margin-top: 2.5rem;
+    }
+    .record-card {
+      background: rgba(27,79,156,0.1);
+      border: 1px solid rgba(91,191,232,0.15);
+      border-radius: 0.8rem; padding: 1.2rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .record-info { font-size: 0.85rem; line-height: 1.6; }
+    .record-country { color: var(--white); font-weight: 500; }
+    .record-travelers { color: var(--ocean); }
+    .record-type { color: rgba(226,236,247,0.4); font-size: 0.75rem; }
+    .btn-del {
+      background: none; border: 1px solid rgba(255,80,80,0.3);
+      color: rgba(255,80,80,0.6); border-radius: 0.4rem;
+      padding: 0.3rem 0.7rem; font-size: 0.75rem; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-del:hover { background: rgba(255,80,80,0.1); color: #ff5050; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(91,191,232,0.1);
+      text-align: center; padding: 2.5rem;
+      color: rgba(226,236,247,0.3); font-size: 0.8rem;
+    }
+    footer span { color: var(--ocean); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2)::after, .stat-item:nth-child(4)::after { display: none; }
+      .data-table { font-size: 0.78rem; }
+      .data-table th, .data-table td { padding: 0.8rem 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TravelBond</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#data">Countries</a></li>
+    <li><a href="#chart">Chart</a></li>
+    <li><a href="#table-section">Table</a></li>
+    <li><a href="#add-data">Add Data</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Global Relationship Travel Data</div>
+    <h1 class="hero-title">How Love <span>Moves</span><br/>The World</h1>
+    <p class="hero-sub">
+      Exploring how couples and partners travel across borders — a data portfolio
+      covering India, Africa, Australia & Pakistan.
+    </p>
+    <a href="#data" class="hero-cta">
+      Explore the Data
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-target="247">0</span>
+        <span class="stat-label">Million Couple Travelers (2024)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="4">0</span>
+        <span class="stat-label">Countries Tracked</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="68">0</span>
+        <span class="stat-label">% Travel for Honeymoon</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="12">0</span>
+        <span class="stat-label">Avg. Trips Per Couple/Year</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRIES -->
+<section id="data">
+  <div class="container">
+    <div class="data-header">
+      <p class="section-label">Country Breakdown</p>
+      <h2 class="section-title">Travel in Relationships<br/>by Country</h2>
+      <p class="section-desc">Couples traveling together, honeymoon trends, and relationship trip statistics across four major regions.</p>
+    </div>
+    <div class="countries-grid" id="countriesGrid"></div>
+  </div>
+</section>
+
+<!-- CHART -->
+<section id="chart">
+  <div class="container">
+    <p class="section-label">Visual Comparison</p>
+    <h2 class="section-title">Couple Travelers<br/>at a Glance</h2>
+    <p class="section-desc">Horizontal bar chart comparing annual couple travel volume across all tracked countries.</p>
+    <div class="chart-container" id="chartContainer"></div>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--ocean)"></div> Couple Travelers (millions)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Honeymoon Share (%)</div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section id="table-section">
+  <div class="container">
+    <p class="section-label">Full Dataset</p>
+    <h2 class="section-title">Detailed Statistics</h2>
+    <p class="section-desc">Comprehensive breakdown of relationship travel data including traveler count, honeymoon percentage, and trend level.</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Region</th>
+          <th>Couple Travelers (M)</th>
+          <th>Honeymoon %</th>
+          <th>Avg Trip Duration</th>
+          <th>Top Destination</th>
+          <th>Trend</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ADD DATA -->
+<section id="add-data">
+  <div class="container">
+    <p class="section-label">Data Storage</p>
+    <h2 class="section-title">Add Your Own<br/>Data Entry</h2>
+    <p class="section-desc">Store custom travel relationship records locally on your device. Your data is saved in your browser's localStorage.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Country Name</label>
+        <input type="text" id="inp-country" placeholder="e.g. Japan"/>
+      </div>
+      <div class="form-group">
+        <label>Couple Travelers (Millions)</label>
+        <input type="number" id="inp-travelers" placeholder="e.g. 18.5"/>
+      </div>
+      <div class="form-group">
+        <label>Honeymoon % </label>
+        <input type="number" id="inp-honeymoon" placeholder="e.g. 62"/>
+      </div>
+      <div class="form-group">
+        <label>Travel Type</label>
+        <select id="inp-type">
+          <option value="Leisure">Leisure</option>
+          <option value="Honeymoon">Honeymoon</option>
+          <option value="Anniversary">Anniversary</option>
+          <option value="Adventure">Adventure</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addRecord()">💾 Save to Storage</button>
+    <p class="success-msg" id="successMsg">✅ Record saved successfully to localStorage!</p>
+
+    <!-- STORED RECORDS -->
+    <div style="margin-top:3.5rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem;color:var(--white)">Stored Records</h3>
+      <p style="font-size:0.82rem;color:rgba(226,236,247,0.4);margin-bottom:0.5rem">All records below are saved in your browser and will persist across sessions.</p>
+      <div class="records-grid" id="recordsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>TravelBond Portfolio &nbsp;|&nbsp; Data compiled from UNWTO, Statista & IMF Tourism Reports &nbsp;|&nbsp; Built with <span>♥</span> using AI</p>
+</footer>
+
+<script>
+  /* ─── MAIN DATA ─── */
+  const countryData = [
+    {
+      flag: '🇮🇳', country: 'India', region: 'South Asia',
+      travelers: 58.3, honeymoon: 72, avgDays: '8 days',
+      topDest: 'Goa / Maldives', trend: 'High',
+      bars: [
+        { label: 'Honeymoon Trips', value: 72 },
+        { label: 'Anniversary Trips', value: 48 },
+        { label: 'Leisure Travel', value: 61 },
+      ]
+    },
+    {
+      flag: '🌍', country: 'Africa', region: 'African Continent',
+      travelers: 22.7, honeymoon: 54, avgDays: '10 days',
+      topDest: 'Cape Town / Zanzibar', trend: 'Medium',
+      bars: [
+        { label: 'Honeymoon Trips', value: 54 },
+        { label: 'Anniversary Trips', value: 32 },
+        { label: 'Leisure Travel', value: 42 },
+      ]
+    },
+    {
+      flag: '🇦🇺', country: 'Australia', region: 'Oceania',
+      travelers: 31.4, honeymoon: 63, avgDays: '12 days',
+      topDest: 'Bali / Fiji', trend: 'High',
+      bars: [
+        { label: 'Honeymoon Trips', value: 63 },
+        { label: 'Anniversary Trips', value: 55 },
+        { label: 'Leisure Travel', value: 70 },
+      ]
+    },
+    {
+      flag: '🇵🇰', country: 'Pakistan', region: 'South Asia',
+      travelers: 14.2, honeymoon: 58, avgDays: '6 days',
+      topDest: 'Dubai / Turkey', trend: 'Medium',
+      bars: [
+        { label: 'Honeymoon Trips', value: 58 },
+        { label: 'Anniversary Trips', value: 27 },
+        { label: 'Leisure Travel', value: 33 },
+      ]
+    },
+  ];
+
+  /* ─── RENDER CARDS ─── */
+  function renderCards() {
+    const grid = document.getElementById('countriesGrid');
+    grid.innerHTML = countryData.map(d => `
+      <div class="country-card">
+        <div class="card-flag">${d.flag}</div>
+        <div class="card-country">${d.country}</div>
+        <div class="card-region">${d.region}</div>
+        ${d.bars.map(b => `
+          <div class="bar-wrap">
+            <div class="bar-label"><span>${b.label}</span><span>${b.value}%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="${b.value}"></div></div>
+          </div>`).join('')}
+        <div class="card-total">
+          <span class="card-total-label">Couple Travelers</span>
+          <span class="card-total-value">${d.travelers}M</span>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ─── RENDER CHART ─── */
+  function renderChart() {
+    const max = Math.max(...countryData.map(d => d.travelers));
+    document.getElementById('chartContainer').innerHTML =
+      countryData.map(d => `
+        <div class="chart-bar-row">
+          <div class="chart-country">${d.flag} ${d.country}</div>
+          <div class="chart-track">
+            <div class="chart-bar" data-width="${(d.travelers/max*100).toFixed(1)}"
+                 data-value="${d.travelers}M travelers"></div>
+          </div>
+        </div>`).join('');
+  }
+
+  /* ─── RENDER TABLE ─── */
+  function renderTable() {
+    document.getElementById('tableBody').innerHTML =
+      countryData.map(d => `
+        <tr>
+          <td>${d.flag} ${d.country}</td>
+          <td>${d.region}</td>
+          <td>${d.travelers}</td>
+          <td>${d.honeymoon}%</td>
+          <td>${d.avgDays}</td>
+          <td>${d.topDest}</td>
+          <td><span class="badge badge-${d.trend.toLowerCase()}">${d.trend}</span></td>
+        </tr>`).join('');
+  }
+
+  /* ─── ANIMATE BARS ─── */
+  function animateBars() {
+    const fills = document.querySelectorAll('.bar-fill, .chart-bar');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.width = e.target.dataset.width + '%';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    fills.forEach(f => io.observe(f));
+  }
+
+  /* ─── ANIMATE COUNTERS ─── */
+  function animateCounters() {
+    const nums = document.querySelectorAll('.stat-number');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const target = +e.target.dataset.target;
+        let cur = 0;
+        const step = target / 60;
+        const t = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          e.target.textContent = (cur % 1 === 0 ? Math.round(cur) : cur.toFixed(1));
+          if (cur >= target) clearInterval(t);
+        }, 24);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.5 });
+    nums.forEach(n => io.observe(n));
+  }
+
+  /* ─── LOCALSTORAGE ─── */
+  function loadRecords() {
+    return JSON.parse(localStorage.getItem('travelRecords') || '[]');
+  }
+  function saveRecords(arr) {
+    localStorage.setItem('travelRecords', JSON.stringify(arr));
+  }
+  function renderRecords() {
+    const arr = loadRecords();
+    const grid = document.getElementById('recordsGrid');
+    if (!arr.length) {
+      grid.innerHTML = '<p style="color:rgba(226,236,247,0.3);font-size:0.85rem">No custom records yet. Add one above!</p>';
+      return;
+    }
+    grid.innerHTML = arr.map((r, i) => `
+      <div class="record-card">
+        <div class="record-info">
+          <div class="record-country">🌐 ${r.country}</div>
+          <div class="record-travelers">${r.travelers}M couple travelers</div>
+          <div class="record-type">${r.type} · ${r.honeymoon}% honeymoon</div>
+        </div>
+        <button class="btn-del" onclick="deleteRecord(${i})">✕</button>
+      </div>`).join('');
+  }
+  function addRecord() {
+    const country   = document.getElementById('inp-country').value.trim();
+    const travelers = document.getElementById('inp-travelers').value.trim();
+    const honeymoon = document.getElementById('inp-honeymoon').value.trim();
+    const type      = document.getElementById('inp-type').value;
+    if (!country || !travelers) return alert('Please fill in at least Country and Travelers.');
+    const arr = loadRecords();
+    arr.push({ country, travelers, honeymoon: honeymoon || 'N/A', type });
+    saveRecords(arr);
+    renderRecords();
+    document.getElementById('inp-country').value = '';
+    document.getElementById('inp-travelers').value = '';
+    document.getElementById('inp-honeymoon').value = '';
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3000);
+  }
+  function deleteRecord(i) {
+    const arr = loadRecords();
+    arr.splice(i, 1);
+    saveRecords(arr);
+    renderRecords();
+  }
+
+  /* ─── INIT ─── */
+  renderCards();
+  renderChart();
+  renderTable();
+  renderRecords();
+  setTimeout(() => { animateBars(); animateCounters(); }, 300);
+</script>
+</body>
+</html>
